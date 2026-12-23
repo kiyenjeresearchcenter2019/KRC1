@@ -1,0 +1,39 @@
+h3 {
+    color: brown;
+    background-color: yellow;
+    width: fit-content;
+}
+
+#tch {
+color: aqua;
+}
+
+.cls {
+    background-image: url(./pics/4.jpg);
+}
+body {
+    background-color: azure;
+}
+form {
+    background-color: whitesmoke;
+    max-width: 400px;
+    margin: 40px auto;
+    border-radius: 10px;
+}
+nav {
+    background-color: #003366;
+    padding: 5px;
+    display: flex;
+    gap: 10px;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    background-color: #005599;
+    border-radius: 5px;
+}
+nav a:hover {
+    background-color: orange;
+    color:black;
+}

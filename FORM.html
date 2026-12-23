@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Biodata and Scores</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f2f2f2; padding: 20px; }
+        form { background: white; max-width: 650px; margin: auto; padding: 25px; border-radius: 10px; }
+        h2, h3 { text-align: center; color: darkblue; }
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        input, select { width: 100%; padding: 9px; margin-top: 5px; box-sizing: border-box; }
+        button { background: darkblue; color: white; padding: 12px; width: 100%; border: 0; margin-top: 20px; cursor: pointer; }
+        #form-message { text-align: center; }
+    </style>
+</head>
+<body>
+    <form id="student-form">
+        <h2>STUDENT BIODATA AND SCORES</h2>
+        <h3>Student Biodata</h3>
+        <label for="fullname">Full Name:</label>
+        <input id="fullname" type="text" name="fullname" maxlength="150" required>
+        <label for="dob">Date of Birth:</label>
+        <input id="dob" type="date" name="dob" required>
+        <label for="gender">Gender:</label>
+        <select id="gender" name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+        <label for="district">Home District:</label>
+        <input id="district" type="text" name="district" maxlength="120" required>
+        <h3>PLE Scores</h3>
+        <label for="english">English Grade:</label>
+        <select id="english" name="english" required>
+            <option value="">Select Grade</option>
+            <option>D1</option><option>D2</option><option>C3</option><option>C4</option><option>C5</option><option>C6</option><option>P7</option><option>P8</option><option>F9</option>
+        </select>
+        <label for="mathematics">Mathematics Grade:</label>
+        <select id="mathematics" name="mathematics" required>
+            <option value="">Select Grade</option>
+            <option>D1</option><option>D2</option><option>C3</option><option>C4</option><option>C5</option><option>C6</option><option>P7</option><option>P8</option><option>F9</option>
+        </select>
+        <label for="science">Science Grade:</label>
+        <select id="science" name="science" required>
+            <option value="">Select Grade</option>
+            <option>D1</option><option>D2</option><option>C3</option><option>C4</option><option>C5</option><option>C6</option><option>P7</option><option>P8</option><option>F9</option>
+        </select>
+        <label for="sst">Social Studies (SST) Grade:</label>
+        <select id="sst" name="sst" required>
+            <option value="">Select Grade</option>
+            <option>D1</option><option>D2</option><option>C3</option><option>C4</option><option>C5</option><option>C6</option><option>P7</option><option>P8</option><option>F9</option>
+        </select>
+        <p id="form-message" role="status" aria-live="polite"></p>
+        <button type="submit">SUBMIT</button>
+        <button type="reset">CLEAR FORM</button>
+    </form>
+    <script>
+        const form = document.getElementById("student-form");
+        const message = document.getElementById("form-message");
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            message.textContent = "Saving...";
+            const data = Object.fromEntries(new FormData(form).entries());
+            try {
+                const response = await fetch("/api/students", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || "Could not save the record.");
+                message.textContent = "Student record saved successfully.";
+                form.reset();
+            } catch (error) {
+                message.textContent = error.message || "Could not connect to the server.";
+            }
+        });
+    </script>
+</body>
+</html>
